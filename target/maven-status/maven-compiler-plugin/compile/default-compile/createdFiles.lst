@@ -1,0 +1,11 @@
+com\pluginhome\ClanTabCompleter.class
+com\pluginhome\ClanListener.class
+com\pluginhome\Clan.class
+com\pluginhome\ClanGUI.class
+com\pluginhome\ClanGUIListener.class
+com\pluginhome\Clanes.class
+com\pluginhome\Rango.class
+com\pluginhome\ClanChatCommand.class
+com\pluginhome\ClanCommand.class
+com\pluginhome\ClanChatListener.class
+com\pluginhome\ClanManager.class

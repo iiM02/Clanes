@@ -1,0 +1,25 @@
+name: Clanes
+version: 1.0
+main: com.pluginhome.Clanes
+api-version: '1.21'
+description: Plugin de clanes con rangos, alianzas, guerras y GUI
+author: iiM02
+
+commands:
+  clan:
+    description: Comando principal de clanes
+    usage: /clan <subcomando>
+  cc:
+    description: Chat de clan
+    usage: /cc <mensaje>
+  ca:
+    description: Chat de alianza
+    usage: /ca <etiqueta_aliado> <mensaje>
+
+permissions:
+  clanes.usar:
+    description: Puede usar los comandos de clanes
+    default: true
+  clanes.admin:
+    description: Administrar clanes
+    default: op
