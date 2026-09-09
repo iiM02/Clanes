@@ -16,6 +16,8 @@ import org.bukkit.event.player.PlayerFishEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.projectiles.ProjectileSource;
+import org.bukkit.entity.AreaEffectCloud;
+import org.bukkit.event.entity.AreaEffectCloudApplyEvent;
 
 public class ClanListener implements Listener
 {
@@ -89,6 +91,40 @@ public class ClanListener implements Listener
             e.setCancelled(true);
             atacante.sendMessage("§cNo puedes atacar a tus aliados.");
         }
+    }
+
+    @EventHandler
+    public void onAreaEffectCloud(AreaEffectCloudApplyEvent e)
+    {
+        AreaEffectCloud nube = e.getEntity();
+
+        if(!(nube.getSource() instanceof Player)) return;
+
+        Player atacante = (Player) nube.getSource();
+        Clan clanAtacante = ClanManager.getClanDeJugador(atacante.getUniqueId());
+        if(clanAtacante == null) return;
+
+        e.getAffectedEntities().removeIf(entidad -> {
+            if(!(entidad instanceof Player)) return false;
+
+            Player victima = (Player) entidad;
+            if(victima.equals(atacante)) return false;
+
+            Clan clanVictima = ClanManager.getClanDeJugador(victima.getUniqueId());
+            if(clanVictima == null) return false;
+
+            if(clanAtacante.getNombre().equals(clanVictima.getNombre()) && !clanAtacante.isFuegoAmigoClan())
+            {
+                return true;
+            }
+
+            if(clanAtacante.tieneAlianza(clanVictima.getNombre()) && (!clanAtacante.isFuegoAmigoAliados() || !clanVictima.isFuegoAmigoAliados()))
+            {
+                return true;
+            }
+
+            return false;
+        });
     }
 
     @EventHandler
